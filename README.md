@@ -4,7 +4,7 @@ Private, lokal betriebene Home-Assistant-Custom-Integration zur Verwaltung
 und Darstellung von Hofläden (Direktvermarkter, Selbstbedienungsläden,
 Hofläden mit und ohne Personal).
 
-> **Status:** Release `2026.11.0`. Die Integration ist funktional
+> **Status:** Release `2026.12.0`. Die Integration ist funktional
 > vollständig und durchgehend getestet (siehe `CHANGELOG.md` für den
 > aktuellen Versionsstand). Home Assistant ist sowohl Laufzeit- als
 > auch Verwaltungsoberfläche für HofKarte – die vom Benutzer gepflegten
@@ -34,8 +34,15 @@ Verwaltungsumgebung zugleich.
 
 ## Voraussetzungen
 
-- Eine laufende Home-Assistant-Installation, Version **2025.1 oder
-  neuer** (getestet gegen 2025.1.4; siehe `hacs.json`).
+- Eine laufende Home-Assistant-Installation, Version **2026.12.2 oder
+  neuer** (siehe `hacs.json`). Diese Mindestversion ist eine
+  **Sicherheitsvorgabe**: Home Assistant 2026.12.1 und älter enthalten die
+  kritisch bewerteten Schwachstellen der JSON-Bibliothek `orjson` (Advisory
+  von Trail of Bits vom 10.12.2026), behoben in 2026.12.2. HofKarte nutzt
+  `orjson` nicht selbst, läuft aber im Home-Assistant-Prozess und ist von der
+  Lücke im Kern mitbetroffen. Getestet wird mit dem Test-Framework für
+  Home Assistant 2026.10.4 und einer Importprüfung gegen 2026.12.2 (siehe
+  `CONTRIBUTING.md`).
 - [HACS](https://hacs.xyz/) für die empfohlene Installation (nicht
   zwingend – manuelle Installation ist möglich, siehe unten).
 - Kein Cloud-Konto, kein externer Dienst und keine zusätzlichen
@@ -713,8 +720,8 @@ installieren.
 
 | HofKarte-PWA | benötigt HofKarte (HA) | Hinweis |
 |---|---|---|
-| 2.1.0 | ab `2026.10.1` | alle Funktionen ausser dem Schalter «24h-Automat» |
-| 2.1.0 | ab `2026.10.2` | zusätzlich Schalter «24h-Automat» |
+| 2.1.x | ab `2026.10.1` | alle Funktionen ausser dem Schalter «24h-Automat» |
+| 2.1.x | ab `2026.10.2` | zusätzlich Schalter «24h-Automat» |
 | 2.0.0 | ab `2026.10.1` | alle Funktionen ausser dem Schalter «24h-Automat» |
 | 2.0.0 | ab `2026.10.2` | zusätzlich Schalter «24h-Automat» |
 | 1.12.x | ab `2026.10.1` | „Hofladen finden“ (ab 1.12.0) |
@@ -1132,7 +1139,7 @@ Verfügung (siehe oben). Für tiefergehende Logs das Logging für
 ### Tests ausführen
 
 ```bash
-pip install -r requirements_test.txt
+pip install -r requirements_test.txt   # Python 3.14, siehe requirements_test.txt
 pytest custom_components/hofkarte/tests
 ```
 

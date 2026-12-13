@@ -9,8 +9,11 @@ willkommen.
 
 ## Entwicklungsumgebung einrichten
 
-Voraussetzungen: Python 3.12 oder neuer (siehe von Home Assistant selbst
-unterstützte Python-Version), `pip`.
+Voraussetzungen: **Python 3.14** (von Home Assistant 2026.10 und neuer
+verlangt), `pip`. Für die JavaScript-Tests des Panels zusätzlich Node.js und
+`jsdom` (`npm install --no-save jsdom@24`, dann `NODE_PATH` auf das
+`node_modules`-Verzeichnis setzen). Die GitHub-Action `.github/workflows/tests.yml`
+führt dieselben Schritte aus.
 
 ```bash
 git clone https://github.com/rest-be/HofKarte.git
@@ -58,11 +61,13 @@ Laufzeitverhalten nicht betreffen und nach dem Release bereinigt werden.
 pytest custom_components/hofkarte/tests
 ```
 
-Erwartung: alle Tests grün (aktueller Stand: **1212 Tests**, davon 97
-JavaScript-Verhaltenstests des Panels, die Node und `jsdom` brauchen und ohne
-beides übersprungen werden; dann zeigt pytest 1115 bestandene und 97 übersprungene
-Tests). Getestet mit Home Assistant 2025.1.4 (`pytest-homeassistant-custom-component==0.13.205`)
-und, für den Thread-Test der Testumgebung, `pycares<4.9`. Für neue
+Erwartung: alle Tests grün (aktueller Stand: **1232 Tests**, davon JavaScript-
+Verhaltenstests des Panels, die Node und `jsdom` brauchen und ohne beides
+übersprungen werden). Getestet mit Home Assistant 2026.10.4
+(`pytest-homeassistant-custom-component==0.13.375`, in `requirements_test.txt`
+festgelegt); ein Test-Framework für 2026.12.x war beim Release noch nicht
+veröffentlicht, die Integration wurde deshalb zusätzlich gegen 2026.12.2
+importiert (alle Module laden ohne Warnung aus HofKarte-Code). Für neue
 Funktionalität gilt:
 
 - Jede neue Fach-/Berechnungslogik (z. B. in `opening_hours.py`,
