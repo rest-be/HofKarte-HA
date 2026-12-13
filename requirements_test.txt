@@ -1,2 +1,9 @@
-pytest>=7.0.0
-pytest-homeassistant-custom-component
+# Testabhängigkeiten (HofKarte 2026.12.0)
+#
+# pytest-homeassistant-custom-component zieht die passende Home-Assistant-
+# Version nach und ist deshalb exakt festgelegt (reproduzierbare Tests).
+# Aktuelle Version: HA 2026.10.4 (Test-Framework für HA 2026.12.x war beim
+# Release noch nicht veröffentlicht). Erfordert Python 3.14.
+# Die JavaScript-Tests des Panels brauchen zusätzlich Node.js und `jsdom`
+# (siehe CONTRIBUTING.md): npm install --no-save jsdom@24
+pytest-homeassistant-custom-component==0.13.375

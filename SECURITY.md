@@ -72,6 +72,20 @@ HofKarte-Quellcode selbst** ab (`custom_components/hofkarte/`).
 Sicherheitsprobleme in Home Assistant selbst, in HACS oder in
 Drittanbieter-Abhängigkeiten sind an die jeweiligen Projekte zu melden.
 
+## Abhängigkeiten und Mindestversion von Home Assistant
+
+HofKarte bringt keine eigenen Python-Abhängigkeiten mit (`requirements: []`)
+und verwendet die JSON-Bibliothek `orjson` nicht selbst. Es läuft aber im
+Prozess von Home Assistant; Sicherheitslücken in dessen Abhängigkeiten
+betreffen damit auch HofKarte. Seit `2026.12.0` verlangt `hacs.json`
+deshalb **Home Assistant 2026.12.2 oder neuer**, die Version, die die am
+10.12.2026 veröffentlichten `orjson`-Schwachstellen behebt (Home Assistant
+ersetzte `orjson` durch `meteorjson`). Ein Test (`test_abhaengigkeiten.py`)
+stellt sicher, dass HofKarte weiterhin ohne eigene Abhängigkeiten und ohne
+`orjson` auskommt. Die gebündelten JavaScript-Bibliotheken (Leaflet 1.9.4,
+leaflet.markercluster 1.5.3) sind mit Herkunft und Prüfsummen in
+`THIRD_PARTY_NOTICES.md` aufgeführt.
+
 ## Bekannte, bewusste Sicherheitsentscheidungen
 
 Zur Einordnung – diese Punkte sind bekannt, dokumentiert und keine

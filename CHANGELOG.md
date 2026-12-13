@@ -15,7 +15,51 @@ unten als historische Entwicklungsdokumentation erhalten.
 
 ## [Unreleased]
 
-Noch keine Änderungen seit `2026.11.0`.
+Noch keine Änderungen seit `2026.12.0`.
+
+## [2026.12.0] - 2026-12-13
+
+Sicherheits- und Wartungs-Release nach dem Home-Assistant-Sicherheitsupdate
+`2026.12.2` (kritische Schwachstellen in der JSON-Bibliothek `orjson`,
+Advisory von Trail of Bits vom 10.12.2026). Keine Funktionsänderung.
+Passt zur PWA `2.1.1`.
+
+### Sicherheit
+
+- **Mindestversion Home Assistant `2026.12.2`** (`hacs.json`): Home Assistant
+  2026.12.1 und älter enthalten die `orjson`-Schwachstellen (Codeausführung
+  beim Serialisieren nicht vertrauenswürdiger Daten, Manipulation beim Parsen).
+  HofKarte nutzt `orjson` nicht selbst, läuft aber im Home-Assistant-Prozess.
+  Neuer Abschnitt in `SECURITY.md`, Hinweis im README (Voraussetzungen).
+- Neuer Test `test_abhaengigkeiten.py`: keine eigenen Abhängigkeiten
+  (`requirements: []`), kein `orjson`-Import, Mindestversion ≥ 2026.12.2,
+  festgelegte Testabhängigkeiten.
+- Prüfung des Codes auf weitere Schwachstellen (WebSocket-Rechte, Abruf
+  fremder Websites, Uploads, Importe, Panel-Ausgabe): keine neuen Befunde.
+
+### Behoben (technische Schuld)
+
+- **Tests laufen wieder mit aktuellem Home Assistant:** 71 Tests schlugen mit
+  Home Assistant 2026.x fehl, weil Coordinatoren in den Unit-Tests ohne Config
+  Entry erzeugt wurden (neuere Home-Assistant-Versionen verlangen für
+  `async_config_entry_first_refresh` eine Entry im Zustand `SETUP_IN_PROGRESS`).
+  Zentrale Fixture in `tests/conftest.py`; Produktivcode unverändert.
+- `requirements_test.txt` festgelegt (`pytest-homeassistant-custom-component==0.13.375`,
+  Python 3.14) statt unversioniert; `CONTRIBUTING.md` und README nachgeführt.
+- Neue GitHub-Aktionen: Tests (Python, JavaScript/jsdom), Hassfest und
+  HACS-Validierung (`.github/workflows/tests.yml`) sowie Dependabot für
+  Aktionen und pip (`.github/dependabot.yml`).
+- Entfernt: versehentlich eingecheckte `.DS_Store`-Dateien (`.gitignore`
+  ergänzt) und die unbenutzte Datei `static/lovelace_unit11_preview.svg`, die
+  unnötig öffentlich ausgeliefert wurde.
+- Alle 27 Module der Integration wurden gegen Home Assistant 2026.12.2
+  importiert: keine Fehler, keine Warnungen aus HofKarte-Code.
+
+### Geprüft, unverändert
+
+- Leaflet `1.9.4` ist die aktuelle stabile Version. `leaflet.markercluster`
+  `1.5.3` bleibt: Die Version `2.0.0` ist ein ES-Modul mit anderem
+  Ladeverfahren und bringt keine Sicherheitskorrektur.
 
 ## [2026.11.0] - 2026-11-21
 
